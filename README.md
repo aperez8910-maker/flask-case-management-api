@@ -1,87 +1,30 @@
 # Flask Case Management API
 
-## Setup
+BE106 Backend Software Engineering Capstone
 
-This project is a Flask REST API for managing case
-records using an application factory, SQLAlchemy,
-Flask-Migrate, and modular blueprints.
+A containerized Flask REST API for managing user-owned
+case records using PostgreSQL, SQLAlchemy, Flask-Migrate,
+JWT authentication and Gunicorn.
 
-Clone the repository once it has been published:
+## Repository
 
-    git clone https://github.com/aperez8910-maker/flask-case-management-api.git
-    cd flask-case-management-api
+https://github.com/aperez8910-maker/flask-case-management-api
 
-Create and activate a virtual environment:
+## Quick Start
 
-    python3 -m venv .venv
-    source .venv/bin/activate
+git clone https://github.com/aperez8910-maker/flask-case-management-api.git
 
-Install the pinned dependencies:
+cd flask-case-management-api
 
-    python -m pip install -r requirements.txt
+## Architecture
 
-Verify dependency integrity:
-
-    python -m pip check
-
-Start the development server:
-
-    flask --app wsgi:app run
-
-Verify the registered cases endpoint:
-
-    curl http://127.0.0.1:5000/cases/
-
-Expected response:
-
-    {"message":"Cases blueprint initialized"}
-
-## Environment variables
-
-The current application uses SQLite for local development
-with the database URI sqlite:///dev.db.
-
-The following environment variables are planned for
-configuration management:
-
-| Variable | Purpose |
-| --- | --- |
-| FLASK_CONFIG | Select development, testing, or production |
-| DATABASE_URL | Override the development database connection |
-| SECRET_KEY | Application security key |
-| JWT_SECRET_KEY | JWT signing key |
-
-Environment-based configuration is not yet implemented.
-
-Once implemented, .env.example will document the required
-variables without exposing real credentials.
-
-Never commit .env files, credentials, or local databases
-to version control.
-
-## Migrations
-
-SQLAlchemy and Flask-Migrate are initialized inside
-the application factory.
-
-No database models or migration revisions have been
-created yet.
-
-Once models are implemented, initialize the migration
-repository once:
-
-    flask --app wsgi:app db init
-
-Generate a migration revision:
-
-    flask --app wsgi:app db migrate -m "Create initial database schema"
-
-Review the generated migration before applying it:
-
-    flask --app wsgi:app db upgrade
-
-Migration revisions should be committed to Git.
-Local database files should not be tracked.
+- Application: Flask
+- Database: PostgreSQL 16
+- Authentication: JWT
+- Authorization: Resource ownership
+- Migrations: Flask-Migrate and Alembic
+- Deployment: Docker Compose and Gunicorn
+- Integration testing: scripts/verify_compose.py
 
 ## Docker Compose Deployment
 
