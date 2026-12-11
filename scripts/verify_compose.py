@@ -48,12 +48,12 @@ def request(method, path, data=None, token=None, expected=200):
 
 
 def wait_until_ready():
-    for _ in range(30):
+    for _ in range(60):
         try:
             result = request("GET", "/health")
             if result.get("database") == "connected":
                 return
-        except (URLError, AssertionError):
+        except (URLError, AssertionError, OSError):
             pass
         time.sleep(2)
 
