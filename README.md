@@ -112,3 +112,68 @@ docker compose down
 Do not use `docker compose down -v` unless permanent deletion
 of the database volume is intended.
 
+
+## Live Production API
+
+https://flask-case-management-api.onrender.com
+
+Health check:
+
+https://flask-case-management-api.onrender.com/health
+
+## API Reference
+
+| Method | Endpoint | Access |
+|--------|----------|--------|
+| GET | /health | Public |
+| POST | /register | Public |
+| POST | /login | Public |
+| GET | /users/me | Authenticated |
+| PATCH | /users/me | Authenticated |
+| GET | /cases | Authenticated, owned records |
+| POST | /cases | Authenticated |
+| GET | /cases/{id} | Owner only |
+| PATCH | /cases/{id} | Owner only |
+| DELETE | /cases/{id} | Owner only |
+| GET | /admin/stats | Administrator only |
+
+Protected requests require:
+
+    Authorization: Bearer YOUR_ACCESS_TOKEN
+
+### Pagination
+
+    GET /cases?page=1&per_page=20
+
+The response includes:
+
+- data
+- page
+- per_page
+- total
+- pages
+
+The default page size is 20.
+The maximum page size is 50.
+
+### Authorization
+
+- 401: Missing, invalid, or expired authentication.
+- 403: Authenticated user lacks administrator privileges.
+- 404: Case does not exist or belongs to another user.
+- 400: Invalid request data.
+- 409: Duplicate username or email.
+
+Error responses use a consistent JSON object:
+
+    {"code": "not_found", "message": "Case not found"}
+
+### Automated Tests
+
+    docker build -t be106-review-local .
+    docker run --rm --entrypoint python be106-review-local \
+      -m unittest discover -s tests -v
+
+Tests use an isolated, in-memory SQLite database and do not
+modify the production database.
+
